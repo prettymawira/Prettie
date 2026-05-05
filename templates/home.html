@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>FlavorFoundry Market</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<div class="container">
+    <h1>Welcome to Poseta SuperMarket</h1>
+    <p><a href="{% url 'view_cart' %}"> View Cart</a></p>
+    
+    {% for product in products %}
+        <div class="product">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+            <h3><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h3>
+            <p>${{ product.price }}</p>
+            <a href="{% url 'add_to_cart' product.id %}"><button>Add to Cart</button></a>
+        </div>
+    {% empty %}
+        <p>No products yet. <a href="/admin/">Add some</a></p>
+    {% endfor %}
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart - FlavorFoundry Market</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .cart-item { background: white; padding: 15px; margin: 10px; border-radius: 8px; display: flex; align-items: center; }
+        img { width: 80px; height: 80px; object-fit: cover; margin-right: 15px; }
+        .total { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; text-align: center; font-size: 1.2em; }
+        button { background: #ff0707; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; }
+        .empty { text-align: center; padding: 50px; }
+    </style>
+</head>
+<body>
+    <h1>Your Cart</h1>
+    <p><a href="/">← Continue Shopping</a></p>
+    
+    {% if cart_items %}
+        {% for item in cart_items %}
+            <div class="cart-item">
+                {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                {% endif %}
+                <div>
+                    <h3>{{ item.product.name }}</h3>
+                    <p>Price: ${{ item.product.price }}</p>
+                    <p>Quantity: {{ item.quantity }}</p>
+                    <p>Subtotal: ${{ item.item_total }}</p>
+                </div>
+            </div>
+        {% endfor %}
+        
+        <div class="total">
+            <strong>Total: ${{ total }}</strong>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="{% url 'checkout' %}"><button style="background:#28a745; color:white; padding:15px; border:none; border-radius:5px;">Checkout</button></a>
+        </div>
+    {% else %}
+        <div class="empty">
+            <h2>Your cart is empty</h2>
+            <p><a href="/">Continue shopping</a></p>
+        </div>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>{{ product.name }}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<div class="container">
+    <p><a href="/">← Back to Home</a></p>
+    <div class="product" style="width: 100%; max-width: 500px; margin: 20px auto;">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="height: 300px;">
+        {% endif %}
+        <h1>{{ product.name }}</h1>
+        <h2>${{ product.price }}</h2>
+        <p><strong>Category:</strong> {{ product.category.name|default:"No category" }}</p>
+        <p>{{ product.description }}</p>
+        <a href="{% url 'add_to_cart' product.id %}"><button>Add to Cart</button></a>
+    </div>
+</div>
+</body>
+</html>
